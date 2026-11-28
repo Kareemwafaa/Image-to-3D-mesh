@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="958" height="228" viewBox="0 0 958 228" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="958" height="228" fill="#ffffff" rx="8"/>
+<text x="216" y="79.0" text-anchor="end" font-size="12" fill="#191919">InstantMesh</text>
+<text x="216" y="113.0" text-anchor="end" font-size="12" fill="#191919">NeuS (classic)</text>
+<text x="216" y="147.0" text-anchor="end" font-size="12" fill="#191919">InstantMesh, ground-truth views</text>
+<text x="216" y="181.0" text-anchor="end" font-size="12" fill="#191919">NeuS (classic), ground-truth views</text>
+<text x="226" y="22" font-size="13" font-weight="600" fill="#191919">F-score @ 0.1</text>
+<text x="226" y="38" font-size="11" fill="#666666">higher is better</text>
+<line x1="226" x2="226" y1="52" y2="194" stroke="#e6e6e6" stroke-width="1"/>
+<rect x="226" y="66" width="133.3" height="18" rx="4" fill="#257de0" fill-opacity="1"><title>InstantMesh: 0.79</title></rect>
+<line x1="346.3" x2="371.4" y1="75.0" y2="75.0" stroke="#191919" stroke-width="1.5"/>
+<text x="377.4" y="79.0" font-size="11" fill="#191919">0.79</text>
+<rect x="226" y="100" width="127.4" height="18" rx="4" fill="#f47230" fill-opacity="1"><title>NeuS (classic): 0.75</title></rect>
+<line x1="341.0" x2="365.1" y1="109.0" y2="109.0" stroke="#191919" stroke-width="1.5"/>
+<text x="371.1" y="113.0" font-size="11" fill="#191919">0.75</text>
+<rect x="226" y="134" width="165.8" height="18" rx="4" fill="#257de0" fill-opacity="0.45"><title>InstantMesh, ground-truth views: 0.98</title></rect>
+<line x1="389.5" x2="393.6" y1="143.0" y2="143.0" stroke="#191919" stroke-width="1.5"/>
+<text x="399.6" y="147.0" font-size="11" fill="#191919">0.98</text>
+<rect x="226" y="168" width="161.3" height="18" rx="4" fill="#f47230" fill-opacity="0.45"><title>NeuS (classic), ground-truth views: 0.95</title></rect>
+<line x1="383.3" x2="390.5" y1="177.0" y2="177.0" stroke="#191919" stroke-width="1.5"/>
+<text x="396.5" y="181.0" font-size="11" fill="#191919">0.95</text>
+<text x="474" y="22" font-size="13" font-weight="600" fill="#191919">Chamfer distance</text>
+<text x="474" y="38" font-size="11" fill="#666666">lower is better</text>
+<line x1="474" x2="474" y1="52" y2="194" stroke="#e6e6e6" stroke-width="1"/>
+<rect x="474" y="66" width="124.6" height="18" rx="4" fill="#257de0" fill-opacity="1"><title>InstantMesh: 0.070</title></rect>
+<line x1="567.1" x2="631.0" y1="75.0" y2="75.0" stroke="#191919" stroke-width="1.5"/>
+<text x="637.0" y="79.0" font-size="11" fill="#191919">0.070</text>
+<rect x="474" y="100" width="137.0" height="18" rx="4" fill="#f47230" fill-opacity="1"><title>NeuS (classic): 0.077</title></rect>
+<line x1="583.2" x2="641.6" y1="109.0" y2="109.0" stroke="#191919" stroke-width="1.5"/>
+<text x="647.6" y="113.0" font-size="11" fill="#191919">0.077</text>
+<rect x="474" y="134" width="29.6" height="18" rx="4" fill="#257de0" fill-opacity="0.45"><title>InstantMesh, ground-truth views: 0.017</title></rect>
+<line x1="497.8" x2="510.4" y1="143.0" y2="143.0" stroke="#191919" stroke-width="1.5"/>
+<text x="516.4" y="147.0" font-size="11" fill="#191919">0.017</text>
+<rect x="474" y="168" width="45.0" height="18" rx="4" fill="#f47230" fill-opacity="0.45"><title>NeuS (classic), ground-truth views: 0.025</title></rect>
+<line x1="509.3" x2="531.3" y1="177.0" y2="177.0" stroke="#191919" stroke-width="1.5"/>
+<text x="537.3" y="181.0" font-size="11" fill="#191919">0.025</text>
+<text x="722" y="22" font-size="13" font-weight="600" fill="#191919">Reconstruction time (s)</text>
+<text x="722" y="38" font-size="11" fill="#666666">median, lower is better</text>
+<line x1="722" x2="722" y1="52" y2="194" stroke="#e6e6e6" stroke-width="1"/>
+<rect x="722" y="66" width="2.3" height="18" rx="4" fill="#257de0" fill-opacity="1"><title>InstantMesh: 3</title></rect>
+<text x="730.3" y="79.0" font-size="11" fill="#191919">3</text>
+<rect x="722" y="100" width="167.6" height="18" rx="4" fill="#f47230" fill-opacity="1"><title>NeuS (classic): 232</title></rect>
+<text x="895.6" y="113.0" font-size="11" fill="#191919">232</text>
+<rect x="722" y="134" width="2.2" height="18" rx="4" fill="#257de0" fill-opacity="0.45"><title>InstantMesh, ground-truth views: 3</title></rect>
+<text x="730.2" y="147.0" font-size="11" fill="#191919">3</text>
+<rect x="722" y="168" width="166.4" height="18" rx="4" fill="#f47230" fill-opacity="0.45"><title>NeuS (classic), ground-truth views: 231</title></rect>
+<text x="894.4" y="181.0" font-size="11" fill="#191919">231</text>
+<text x="16" y="216" font-size="10.5" fill="#666666">Google Scanned Objects, 30 objects. Bars: mean (median for time); black lines: 95% bootstrap interval.</text>
+</svg>
