@@ -42,7 +42,7 @@ OWNER = "GoogleResearch"
 DEFAULT_SALT = "facet-gso-v1"
 LICENSE = "CC BY 4.0"
 CREDIT = '"Google Scanned Objects" by Google Research (https://goo.gle/scanned-objects), CC BY 4.0'
-_UA = {"User-Agent": "facet-benchmark/1.0"}
+_UA = {"User-Agent": "tessel-benchmark/1.0"}
 
 
 def _get(url: str, timeout: float = 120.0) -> bytes:

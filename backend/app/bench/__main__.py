@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
 
     run = sub.add_parser("run", help="run (or resume) the benchmark")
     run.add_argument("--out", type=Path, required=True, help="results folder (resumes if it has results)")
-    run.add_argument("--data", type=Path, default=Path.home() / ".cache" / "facet" / "gso", help="GSO download cache")
+    run.add_argument("--data", type=Path, default=Path.home() / ".cache" / "tessel" / "gso", help="GSO download cache")
     run.add_argument("--methods", type=_csv, default=("instantmesh", "neus"))
     run.add_argument("--objects", type=int, default=30, help="size of the hashed GSO subset")
     run.add_argument("--names", type=_csv, default=None, help="explicit GSO model names instead of the subset")

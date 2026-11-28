@@ -1,4 +1,4 @@
--- Facet feedback: one table and one private file bucket in a Supabase project.
+-- Tessel feedback: one table and one private file bucket in a Supabase project.
 -- Run once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
 -- Safe to run again.
 --

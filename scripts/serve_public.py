@@ -2,7 +2,7 @@
 """Run the backend on this machine and give it a public HTTPS URL.
 
     python scripts/serve_public.py
-    python scripts/serve_public.py --frontend https://you.github.io/Image-to-3D-mesh/
+    python scripts/serve_public.py --frontend https://you.github.io/Tessel/
 
 Made for free notebook GPUs (Colab, Kaggle), which have no public address:
 
@@ -37,8 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKEND = ROOT / "backend"
-DEFAULT_FRONTEND = "https://kareemwafaa.github.io/Image-to-3D-mesh/"
-CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "facet"
+DEFAULT_FRONTEND = "https://kareemwafaa.github.io/Tessel/"
+CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "tessel"
 CLOUDFLARED_RELEASE = "https://github.com/cloudflare/cloudflared/releases/latest/download/"
 # Quick-tunnel hostnames are random hyphenated words. Requiring a hyphen keeps
 # api.trycloudflare.com, which appears in cloudflared's error messages, out.
@@ -46,7 +46,7 @@ TUNNEL_URL = re.compile(r"https://[a-z0-9]+(?:-[a-z0-9]+)+\.trycloudflare\.com")
 
 
 def log(msg: str) -> None:
-    print(f"[facet] {msg}", flush=True)
+    print(f"[tessel] {msg}", flush=True)
 
 
 # --------------------------------------------------------------------------
@@ -180,7 +180,7 @@ def wait_until_ready(base: str, server: subprocess.Popen, timeout_s: float) -> d
 
 
 def banner(public_url: str | None, local_url: str, frontend: str | None) -> str:
-    lines = ["", "=" * 72, "  Facet backend is ready", ""]
+    lines = ["", "=" * 72, "  Tessel backend is ready", ""]
     if public_url:
         lines += [f"  Public API URL   {public_url}"]
         if frontend:

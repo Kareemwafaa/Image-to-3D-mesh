@@ -6,7 +6,7 @@ optimisation. This benchmark measures how close each one gets to the real object
 takes and how much GPU memory it needs, on a standard dataset, in a way anyone can rerun.
 
 - Code: [`backend/app/bench/`](../backend/app/bench/) (`python -m app.bench run|report|subset`)
-- Notebook: [`notebooks/facet_benchmark.ipynb`](../notebooks/facet_benchmark.ipynb) (free Kaggle T4)
+- Notebook: [`notebooks/tessel_benchmark.ipynb`](../notebooks/tessel_benchmark.ipynb) (free Kaggle T4)
 - Tests: [`backend/tests/test_bench.py`](../backend/tests/test_bench.py) (CPU, synthetic objects)
 - Decision record: [ADR 0011](architecture/adr/0011-benchmark-protocol.md)
 
@@ -117,7 +117,7 @@ rotation angle, translation) are also in `results.jsonl`.
 
 ## Run it
 
-On Kaggle: open [`notebooks/facet_benchmark.ipynb`](../notebooks/facet_benchmark.ipynb), turn on
+On Kaggle: open [`notebooks/tessel_benchmark.ipynb`](../notebooks/tessel_benchmark.ipynb), turn on
 **GPU T4 x2** and **Internet**, then *Save Version → Save & Run All*. About 5 to 6 hours for 30
 objects, both methods, with the oracle run. Results land in `/kaggle/working/bench/`.
 
@@ -126,8 +126,8 @@ On your own GPU:
 ```bash
 bash scripts/setup_gpu_env.sh
 cd backend
-/tmp/facet-env/bin/python -m app.bench run --out ../bench-results --oracle   # resumable
-/tmp/facet-env/bin/python -m app.bench report --out ../bench-results         # table + chart
+/tmp/tessel-env/bin/python -m app.bench run --out ../bench-results --oracle   # resumable
+/tmp/tessel-env/bin/python -m app.bench report --out ../bench-results         # table + chart
 ```
 
 Useful options: `--objects N`, `--methods instantmesh`, `--names A,B`, `--oracle-only` (no diffusion

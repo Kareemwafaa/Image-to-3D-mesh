@@ -1,22 +1,24 @@
 <div align="center">
 
-# Facet: Image to 3D mesh
+<img src="frontend/public/favicon.svg" alt="Tessel logo" width="72">
+
+# Tessel: Image to 3D mesh
 
 **One photo in, a textured 3D mesh out.**
 A two-stage generative reconstruction pipeline (multi-view diffusion, then a neural signed distance field)
 served by a production-style API, with a web app to drive it.
 
-[![Web app](https://img.shields.io/badge/web%20app-GitHub%20Pages-c8f560?labelColor=0b0e12)](https://kareemwafaa.github.io/Image-to-3D-mesh/)
+[![Web app](https://img.shields.io/badge/web%20app-GitHub%20Pages-c8f560?labelColor=0b0e12)](https://kareemwafaa.github.io/Tessel/)
 
 <!-- DEMO VIDEO: save a short recording as docs/media/demo.gif (or drag an .mp4 into a
      GitHub comment and paste the link here), then replace the image below. -->
-<img src="docs/media/facet-landing.png" alt="The Facet web app: drop a photo to generate a 3D model" width="860">
+<img src="docs/media/tessel-landing.png" alt="The Tessel web app: drop a photo to generate a 3D model" width="860">
 
 </div>
 
 ## What it does
 
-You upload a photo of a single object. Facet removes the background, asks a diffusion model to
+You upload a photo of a single object. Tessel removes the background, asks a diffusion model to
 imagine the object from six new viewpoints, reconstructs a 3D surface from those views, cleans it up
 and paints it with a texture projected from the views. The result is a compact, textured mesh you can
 open in Blender, Unity or a browser (`.glb`).
@@ -36,7 +38,7 @@ flowchart LR
 
 ## Why it is built this way
 
-A single image does not determine the back of an object, so the problem is ill-posed. Facet splits
+A single image does not determine the back of an object, so the problem is ill-posed. Tessel splits
 it into two well-posed halves:
 
 1. **Hallucinate, consistently.** Zero123++ (Shi et al., 2023) is Stable Diffusion fine-tuned to
@@ -115,7 +117,7 @@ memory, with bootstrap confidence intervals and a paired Wilcoxon test. An "orac
 views instead of Zero123++'s) separates the diffusion model's error from the reconstructor's.
 
 > Results pending the first Kaggle run. Protocol and caveats: [docs/benchmark.md](docs/benchmark.md).
-> Run it yourself with [`notebooks/facet_benchmark.ipynb`](notebooks/facet_benchmark.ipynb) on a free T4.
+> Run it yourself with [`notebooks/tessel_benchmark.ipynb`](notebooks/tessel_benchmark.ipynb) on a free T4.
 
 ### Known limitations
 
@@ -139,7 +141,7 @@ Pick one of two ways.
 
 ### 1. Free GPU on Colab or Kaggle
 
-Open [`notebooks/facet_backend.ipynb`](notebooks/facet_backend.ipynb) in Google Colab or Kaggle,
+Open [`notebooks/tessel_backend.ipynb`](notebooks/tessel_backend.ipynb) in Google Colab or Kaggle,
 switch on the T4 GPU (on Kaggle also switch *Internet* on), and *Run all*. The notebook installs the
 backend, starts it on the GPU, opens a free Cloudflare tunnel and prints a link to the web app that
 is already connected to your GPU.
@@ -147,9 +149,9 @@ is already connected to your GPU.
 ### 2. Your own NVIDIA GPU (Linux or WSL)
 
 ```bash
-git clone https://github.com/Kareemwafaa/Image-to-3D-mesh && cd Image-to-3D-mesh
-bash scripts/setup_gpu_env.sh                       # pinned env in /tmp/facet-env
-/tmp/facet-env/bin/python scripts/serve_public.py --no-tunnel
+git clone https://github.com/Kareemwafaa/Tessel && cd Tessel
+bash scripts/setup_gpu_env.sh                       # pinned env in /tmp/tessel-env
+/tmp/tessel-env/bin/python scripts/serve_public.py --no-tunnel
 ```
 
 The API is then on `http://127.0.0.1:8000` (interactive docs at `/docs`). Drop `--no-tunnel` to
@@ -160,7 +162,7 @@ also get a public URL. Docker and the full multi-service setup are described in
 ### The web app
 
 The frontend (Angular, in [`frontend/`](frontend/)) is a static site hosted on GitHub Pages:
-**https://kareemwafaa.github.io/Image-to-3D-mesh/**. It can talk to any backend:
+**https://kareemwafaa.github.io/Tessel/**. It can talk to any backend:
 
 - click **Server** in the top-right corner and paste the backend URL, or
 - add `?api=<backend URL>` to the page address (this is what the notebook's link does).
@@ -176,7 +178,7 @@ model. It goes straight to a private Supabase table with no server to run; see
 | Path | What is there |
 | --- | --- |
 | [`backend/`](backend/) | API gateway, job queue, workers and the reconstruction pipeline, one module per stage |
-| [`frontend/`](frontend/) | Facet, the Angular web app |
+| [`frontend/`](frontend/) | Tessel, the Angular web app |
 | [`notebooks/`](notebooks/) | Colab and Kaggle notebooks: run the backend, or run the accuracy benchmark |
 | [`scripts/`](scripts/) | `setup_gpu_env.sh` (pinned environment) and `serve_public.py` (server + tunnel) |
 | [`docs/`](docs/) | Architecture, design decisions (ADRs), the benchmark protocol and screenshots |

@@ -49,7 +49,9 @@ export class ApiError extends Error {
 }
 
 const DEFAULT_API_URL = 'http://localhost:8000';
-const STORAGE_KEY = 'facet.apiUrl';
+const STORAGE_KEY = 'tessel.apiUrl';
+/** Key used before the app was renamed from Facet; read once and moved over. */
+const LEGACY_STORAGE_KEY = 'facet.apiUrl';
 const QUERY_PARAM = 'api';
 const HEALTH_TIMEOUT_MS = 8000;
 
@@ -177,7 +179,14 @@ export class ApiService {
 
 function load(): string | null {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return saved;
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      localStorage.setItem(STORAGE_KEY, legacy);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
+    return legacy;
   } catch {
     return null;
   }

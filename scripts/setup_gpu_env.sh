@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds an isolated Python environment for the GPU backend.
 #
-#   bash scripts/setup_gpu_env.sh            # creates /tmp/facet-env
-#   FACET_ENV=~/facet-env bash scripts/setup_gpu_env.sh
+#   bash scripts/setup_gpu_env.sh            # creates /tmp/tessel-env
+#   TESSEL_ENV=~/tessel-env bash scripts/setup_gpu_env.sh
 #
 # Hosted notebooks (Colab, Kaggle) come with hundreds of preinstalled packages
 # whose versions change without notice. Installing our pinned stack into its
@@ -10,7 +10,7 @@
 # no matter what the host image ships. uv does the install in a minute or two.
 set -euo pipefail
 
-ENV_DIR="${FACET_ENV:-/tmp/facet-env}"
+ENV_DIR="${TESSEL_ENV:-/tmp/tessel-env}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 REQ="$ROOT/backend/requirements/lite-gpu.txt"
@@ -19,8 +19,8 @@ if [[ ! -f "$REQ" ]]; then
   # Older layout. Its transformers pin conflicts with its huggingface-hub pin,
   # so pin a patch release that accepts both.
   REQ="$ROOT/backend/requirements-gpu.txt"
-  printf 'transformers==4.35.2\n' > /tmp/facet-overrides.txt
-  OVERRIDES=(--override /tmp/facet-overrides.txt)
+  printf 'transformers==4.35.2\n' > /tmp/tessel-overrides.txt
+  OVERRIDES=(--override /tmp/tessel-overrides.txt)
 fi
 
 if ! command -v uv >/dev/null 2>&1; then
@@ -40,7 +40,7 @@ uv pip install --quiet --python "$ENV_DIR/bin/python" -r "$REQ" "uvicorn[standar
 # model code, so a missing package fails here and not after a 5 GB download.
 echo "==> Checking the environment"
 if [[ -f "$ROOT/backend/app/doctor.py" ]]; then
-  (cd "$ROOT/backend" && "$ENV_DIR/bin/python" -m app.doctor --fetch ${FACET_DOCTOR_ARGS:-})
+  (cd "$ROOT/backend" && "$ENV_DIR/bin/python" -m app.doctor --fetch ${TESSEL_DOCTOR_ARGS:-})
 else
   "$ENV_DIR/bin/python" -c "import torch; print('==> Ready: torch', torch.__version__)"
 fi
