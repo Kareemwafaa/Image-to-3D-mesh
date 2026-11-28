@@ -171,8 +171,8 @@ The means' confidence intervals overlap; the paired tests are what separate the 
 each object is its own control.
 
 **2. The multi-view diffusion stage is the bottleneck.** With perfect views, F@0.1 rises from 0.787
-to 0.978 and Chamfer falls from 0.070 to 0.017 (4× lower) for InstantMesh; NeuS improves just as
-much. So roughly three quarters of the remaining surface error comes from Zero123++'s guesses of the
+to 0.978 and Chamfer falls from 0.070 to 0.017 (4× lower) for InstantMesh; NeuS improves similarly
+(0.077 to 0.025). So roughly three quarters of the remaining surface error comes from Zero123++'s guesses of the
 unseen sides, not from reconstruction. The most effective upgrade would be a stronger multi-view
 model (or several real photos as input), not a different reconstructor.
 
