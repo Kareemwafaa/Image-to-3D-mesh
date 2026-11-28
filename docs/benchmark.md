@@ -135,8 +135,56 @@ model needed), `--recon-iters`, `--time-limit MINUTES`, `--retry-failed`.
 
 ## Results
 
-*Pending the first Kaggle run.* The table (`results.md`) and chart (`chart.svg`) go here and in the
-main README.
+First run: 30 objects on a free Kaggle T4, both methods, with and without ground-truth views; every
+run succeeded (30/30 for each). Raw table: [benchmark-results.md](benchmark-results.md).
+
+![Benchmark chart](media/benchmark-chart.svg)
+
+| Method | Chamfer ↓ | F@0.05 ↑ | F@0.1 ↑ | F@0.2 ↑ | Normal cons. ↑ | Mask IoU ↑ | PSNR ↑ | Time | GPU |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| InstantMesh | 0.070 | 0.622 | 0.787 | 0.903 | 0.761 | 0.770 | 15.1 dB | 3.2 s | 2.9 GiB |
+| NeuS (classic) | 0.077 | 0.556 | 0.752 | 0.894 | 0.675 | 0.762 | 14.6 dB | 232 s | 3.1 GiB |
+| InstantMesh, ground-truth views | 0.017 | 0.944 | 0.978 | 0.994 | 0.916 | 0.960 | 22.8 dB | 3.1 s | 2.9 GiB |
+| NeuS, ground-truth views | 0.025 | 0.876 | 0.952 | 0.985 | 0.863 | 0.961 | 22.0 dB | 231 s | 3.1 GiB |
+
+Means over objects; 95% bootstrap intervals are in the raw table. Generating the six Zero123++ views
+takes a median 51 s and is shared by both methods.
+
+### What the numbers mean
+
+**1. InstantMesh wins, mostly on surface quality, and is ~70× faster.** Paired per object (both
+methods saw the same views):
+
+| Metric | InstantMesh better on | Wilcoxon p |
+| --- | ---: | ---: |
+| Normal consistency | 28 / 30 | 2.6·10⁻⁸ |
+| F@0.05 | 19 / 30 | 0.015 |
+| F@0.1 | 21 / 30 | 0.015 |
+| Chamfer | 18 / 30 | 0.08 |
+| F@0.2 | 11 / 30 | 0.77 |
+
+The clearest gap is normal consistency: NeuS surfaces are lumpier (the per-object fit bends the
+surface to explain small disagreements between the six generated views), which matches what we saw
+by eye on the mug. At strict tolerances InstantMesh is also more accurate. At the loose 0.2 tolerance
+and on Chamfer the difference is not significant: both get the overall shape about equally right.
+The means' confidence intervals overlap; the paired tests are what separate the methods, because
+each object is its own control.
+
+**2. The multi-view diffusion stage is the bottleneck.** With perfect views, F@0.1 rises from 0.787
+to 0.978 and Chamfer falls from 0.070 to 0.017 (4× lower) for InstantMesh; NeuS improves just as
+much. So roughly three quarters of the remaining surface error comes from Zero123++'s guesses of the
+unseen sides, not from reconstruction. The most effective upgrade would be a stronger multi-view
+model (or several real photos as input), not a different reconstructor.
+
+**3. InstantMesh stays better even with perfect views** (F@0.05 0.944 vs 0.876, normal consistency
+0.916 vs 0.863), so its advantage is not only robustness to inconsistent views.
+
+**4. Appearance is the weakest score.** PSNR in novel views is ~15 dB with generated views and
+~23 dB with perfect ones. Part of this is the metric (see Caveats: baked-in lighting, guessed
+underside), but it agrees with the visual impression that colour on hidden sides is approximate.
+
+**5. Memory is not a constraint.** Reconstruction peaks at about 3 GiB for either method, far below a
+T4's 15 GiB.
 
 ## References
 

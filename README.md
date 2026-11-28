@@ -116,8 +116,30 @@ distance, F-score, normal consistency, silhouette IoU and PSNR in novel views, p
 memory, with bootstrap confidence intervals and a paired Wilcoxon test. An "oracle views" run (perfect
 views instead of Zero123++'s) separates the diffusion model's error from the reconstructor's.
 
-> Results pending the first Kaggle run. Protocol and caveats: [docs/benchmark.md](docs/benchmark.md).
-> Run it yourself with [`notebooks/tessel_benchmark.ipynb`](notebooks/tessel_benchmark.ipynb) on a free T4.
+<img src="docs/media/benchmark-chart.svg" alt="Benchmark chart: F-score, Chamfer distance and reconstruction time for InstantMesh and NeuS, with Zero123++ views and with ground-truth views" width="860">
+
+| Method (30 objects, Kaggle T4) | Chamfer ↓ | F@0.1 ↑ | Normal cons. ↑ | Recon. time | Peak GPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **InstantMesh** (default) | **0.070** | **0.787** | **0.761** | **3.2 s** | 2.9 GiB |
+| NeuS (classic) | 0.077 | 0.752 | 0.675 | 232 s | 3.1 GiB |
+| InstantMesh, ground-truth views | 0.017 | 0.978 | 0.916 | 3.1 s | 2.9 GiB |
+| NeuS, ground-truth views | 0.025 | 0.952 | 0.863 | 231 s | 3.1 GiB |
+
+What this says, in plain words:
+
+- **InstantMesh is the better default.** It is about **70 times faster** (3 s against 4 minutes) and at
+  least as accurate. Its surfaces are clearly smoother and truer: normal consistency is better on
+  28 of 30 objects (Wilcoxon p = 2.6·10⁻⁸). It also puts more of the surface within 10% of the right
+  place (F@0.1, better on 21 of 30, p = 0.015). At the loosest tolerance (F@0.2) the two are a tie.
+- **The bottleneck is the imagined views, not the reconstruction.** Given perfect views of the
+  object, InstantMesh gets 97.8% of the surface right (F@0.1) and Chamfer drops 4×. So most of the
+  error comes from Zero123++ guessing the unseen sides; a better multi-view model is the biggest lever.
+- **Colour is the weakest part.** PSNR in new views is about 15 dB (23 dB with perfect views):
+  the shape is mostly right, but colours of the hidden sides are guesses.
+
+Full table with confidence intervals and per-metric tests: [docs/benchmark-results.md](docs/benchmark-results.md).
+Protocol and caveats: [docs/benchmark.md](docs/benchmark.md). Run it yourself with
+[`notebooks/tessel_benchmark.ipynb`](notebooks/tessel_benchmark.ipynb) on a free T4 (about 5 to 6 hours).
 
 ### Known limitations
 
