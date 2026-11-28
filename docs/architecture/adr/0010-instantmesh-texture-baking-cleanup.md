@@ -145,7 +145,7 @@ model's prior, so they stay shallow and lumpy. `INSTANTMESH_GRID_RES` (default
 - New downloads on first start: InstantMesh-large (~1.7 GB), the white-
   background UNet (~3.5 GB) and DINO (~350 MB). Model weights are Apache-2.0.
 - InstantMesh's code is not on PyPI. We download upstream's `src/` at a
-  pinned commit into `~/.cache/facet` (renamed to `instantmesh_src` so it
+  pinned commit into `~/.cache/tessel` (renamed to `instantmesh_src` so it
   cannot clash with other packages) rather than vendoring ~3k lines. It
   imports nvdiffrast, which needs a CUDA compiler to install; inference only
   needs FlexiCubes (pure PyTorch), so a stub module stands in for nvdiffrast

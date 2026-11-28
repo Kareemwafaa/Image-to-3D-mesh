@@ -1,4 +1,4 @@
-# Builds the Facet frontend and publishes it on GitHub Pages:
+# Builds the Tessel frontend and publishes it on GitHub Pages:
 #   https://<owner>.github.io/<repo>/
 # One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
 name: Deploy frontend to GitHub Pages

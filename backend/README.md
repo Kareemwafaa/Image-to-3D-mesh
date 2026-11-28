@@ -180,7 +180,7 @@ trained on rendered depth, normals and silhouettes of its own mesh: geometry
 supervision that NeuS never gets.
 
 InstantMesh's code is not on PyPI, so `ensure_source()` downloads upstream's
-`src/` at a pinned commit into `~/.cache/facet/` (as package
+`src/` at a pinned commit into `~/.cache/tessel/` (as package
 `instantmesh_src`). Upstream imports nvdiffrast, which needs a CUDA compiler;
 inference does not use it, so a stub stands in when it is missing.
 
@@ -357,7 +357,7 @@ pytest -m "not integration"                # ~1-2 min; one test trains a tiny Ne
 ### Free GPU: Colab or Kaggle notebook
 
 The easiest way to run the real pipeline. The notebook in
-[`notebooks/facet_backend.ipynb`](../notebooks/facet_backend.ipynb) installs a pinned environment
+[`notebooks/tessel_backend.ipynb`](../notebooks/tessel_backend.ipynb) installs a pinned environment
 (`scripts/setup_gpu_env.sh`), starts the API in lite mode on the free T4 and exposes it through a
 Cloudflare quick tunnel (`scripts/serve_public.py`).
 

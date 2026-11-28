@@ -33,7 +33,7 @@ bypasses every rule.
 
 1. **Make a Supabase account.** Go to [supabase.com](https://supabase.com), click *Start your project*
    and sign in with GitHub.
-2. **Create a project.** Click *New project*. Any name (e.g. `facet-feedback`), any strong database
+2. **Create a project.** Click *New project*. Any name (e.g. `tessel-feedback`), any strong database
    password (save it somewhere, you won't need it for this), the region closest to you, the *Free*
    plan. Wait a minute or two while it starts.
 3. **Create the table and bucket.** In the left sidebar open *SQL Editor*, click *New query*, paste

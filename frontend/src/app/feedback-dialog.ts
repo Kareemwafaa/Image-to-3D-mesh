@@ -42,7 +42,7 @@ import { EMAIL_MAX, FeedbackService, MESSAGE_MAX } from './feedback.service';
 
           <fieldset class="rating">
             <legend class="option-name">
-              {{ modelUrl() ? 'How good is this model?' : 'How is Facet so far?' }}
+              {{ modelUrl() ? 'How good is this model?' : 'How is Tessel so far?' }}
             </legend>
             <div class="stars" role="radiogroup" aria-label="Rating">
               @for (n of [1, 2, 3, 4, 5]; track n) {
@@ -142,7 +142,7 @@ import { EMAIL_MAX, FeedbackService, MESSAGE_MAX } from './feedback.service';
               {{ state() === 'sending' ? 'Sending…' : 'Send feedback' }}
             </button>
           </div>
-          <p class="dialog-foot">Only the Facet maintainer can read what you send.</p>
+          <p class="dialog-foot">Only the Tessel maintainer can read what you send.</p>
         </form>
       }
     </dialog>

@@ -91,7 +91,7 @@ _import_lock = threading.Lock()
 
 def default_cache_dir() -> Path:
     base = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-    return Path(base) / "facet"
+    return Path(base) / "tessel"
 
 
 def source_dir(cache_dir: Path | None = None) -> Path:
@@ -136,7 +136,7 @@ def ensure_source(cache_dir: Path | None = None, timeout: float = 60.0) -> Path:
         raise RuntimeError(f"INSTANTMESH_SRC={dest} does not contain {PACKAGE}/models/lrm_mesh.py")
     url = f"https://codeload.github.com/TencentARC/InstantMesh/tar.gz/{INSTANTMESH_COMMIT}"
     log.info("Downloading InstantMesh source (%s)", INSTANTMESH_COMMIT[:12])
-    req = urllib.request.Request(url, headers={"User-Agent": "facet-image-to-3d"})
+    req = urllib.request.Request(url, headers={"User-Agent": "tessel-image-to-3d"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 - fixed https URL
         archive = resp.read()
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -154,7 +154,7 @@ def _install_nvdiffrast_stub() -> None:
 
     def _missing(*_args, **_kwargs):
         raise RuntimeError(
-            "nvdiffrast is not installed. Facet only needs it for InstantMesh's own "
+            "nvdiffrast is not installed. Tessel only needs it for InstantMesh's own "
             "texture export, which it does not use; mesh extraction works without it."
         )
 

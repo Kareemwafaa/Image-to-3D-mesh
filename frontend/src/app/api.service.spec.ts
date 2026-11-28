@@ -35,22 +35,29 @@ describe('ApiService backend URL', () => {
     const api = TestBed.inject(ApiService);
     expect(api.baseUrl()).toBe('https://demo.trycloudflare.com');
     expect(api.source()).toBe('custom');
-    expect(localStorage.getItem('facet.apiUrl')).toBe('https://demo.trycloudflare.com');
+    expect(localStorage.getItem('tessel.apiUrl')).toBe('https://demo.trycloudflare.com');
     expect(location.search).toBe('?job=42');
   });
 
   it('uses the URL saved in this browser', () => {
-    localStorage.setItem('facet.apiUrl', 'https://saved.example');
+    localStorage.setItem('tessel.apiUrl', 'https://saved.example');
     expect(TestBed.inject(ApiService).baseUrl()).toBe('https://saved.example');
   });
 
   it('goes back to the deployment default when cleared', async () => {
-    localStorage.setItem('facet.apiUrl', 'https://saved.example');
+    localStorage.setItem('tessel.apiUrl', 'https://saved.example');
     const api = TestBed.inject(ApiService);
     vi.spyOn(api, 'defaultUrl').mockResolvedValue('http://localhost:8000');
     await api.setBaseUrl(null);
     expect(api.baseUrl()).toBe('http://localhost:8000');
     expect(api.source()).toBe('default');
+    expect(localStorage.getItem('tessel.apiUrl')).toBeNull();
+  });
+
+  it('moves a URL saved under the old Facet key to the new key', () => {
+    localStorage.setItem('facet.apiUrl', 'https://old.example');
+    expect(TestBed.inject(ApiService).baseUrl()).toBe('https://old.example');
+    expect(localStorage.getItem('tessel.apiUrl')).toBe('https://old.example');
     expect(localStorage.getItem('facet.apiUrl')).toBeNull();
   });
 });
